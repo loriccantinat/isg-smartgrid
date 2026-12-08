@@ -49,7 +49,7 @@ static void update_simulated_values(uint32_t tick) {
 }
 
 //décodage trame UART
-//format : vpv,ipv,vbat,ibat,temp,load,mode,fault
+//format : vpv,ipv,vbat,ibat,temp,load,mode,fault attendu par le STM32
 static int parse_serial_frame(const char *line) {
     int vpv, ipv, vbat, ibat, temp, load, fault;
     char mode_buf[16];
