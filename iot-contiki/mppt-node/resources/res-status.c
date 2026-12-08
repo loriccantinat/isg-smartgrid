@@ -20,7 +20,7 @@ static void res_get_handler(coap_message_t *request, coap_message_t *response, u
     coap_set_payload(response, buffer, (size_t)len);
 }
 
-RESSOURCE(res_mppt_status, //le nom de la ressource
+RESOURCE(res_mppt_status, //le nom de la ressource
     "title=\"MPPT Status\";rt=\"json\"", //les métadonnées (renvoyées à ./well-known/core)
     res_get_handler, //la fonction quand on recoit un GET
     NULL, //on ne gère pas les POST

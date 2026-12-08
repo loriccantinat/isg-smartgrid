@@ -33,8 +33,8 @@ AUTOSTART_PROCESSES(&mppt_node_process); //lancement automatique au démarrage d
 static void update_simulated_values(uint32_t tick) {
 
     //on simule une variation des valeurs de tension et de courant du panneau solaire
-    g.mppt.vpv_mv = 18000 + (int)((tick % 5) * 120); //variation de 0 à 480 mV
-    g.mppt.ipv_ma = 400 + (int)((tick % 4) * 35); //variation de 0 à 105 mA
+    g_mppt.vpv_mv = 18000 + (int)((tick % 5) * 120); //variation de 0 à 480 mV
+    g_mppt.ipv_ma = 400 + (int)((tick % 4) * 35); //variation de 0 à 105 mA
 
     //on fait la batterie jusqu'à 4.2V, puis on se met en mode FLOAT (charge terminée)
     if (g_mppt.vbat_mv < 4200) {
@@ -92,7 +92,7 @@ PROCESS_THREAD(mppt_node_process, ev, data) {
     while(1) {
         PROCESS_WAIT_EVENT();
 
-        if (ev == PROCESS_EVENT_TIMER && data == &sim_trimer) {
+        if (ev == PROCESS_EVENT_TIMER && data == &sim_timer) {
             if (simulation_active) {
                 tick_count++;
                 update_simulated_values(tick_count);

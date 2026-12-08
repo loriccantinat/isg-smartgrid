@@ -61,7 +61,7 @@ static void res_put_handler(coap_message_t *request, coap_message_t *response, u
     }
 }
 
-RESSOURCE(res_mppt_load, //le nom de la ressource
+RESOURCE(res_mppt_load, //le nom de la ressource
     "title=\"MPPT Load Control\";rt=\"json\"", //les métadonnées (renvoyées à ./well-known/core)
     res_get_handler, //la fonction quand on recoit un GET
     NULL, //on ne gère pas les POST
