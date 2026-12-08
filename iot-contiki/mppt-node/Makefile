@@ -3,7 +3,7 @@ CONTIKI_PROJECT = mppt-node
 all: $(CONTIKI_PROJECT)
 
 # Chemin absolu vers le répertoire Contiki-NG
-CONTIKI = $(HOME)/projets/contiki-ng
+CONTIKI ?= ../../../contiki-ng
 
 # Dossier et fichiers sources des ressources CoAP
 PROJECTDIRS += resources
