@@ -2,3 +2,15 @@
 /hardware/mppt_tp-backups
 ~*.kicad_sch.lck
 
+# Contiki-NG / Cooja
+build/
+*.cooja
+*.native
+*.o
+*.d
+*.a
+*.map
+*.elf
+*.bin
+*.hex
+obj_*/
