@@ -14,3 +14,6 @@ build/
 *.bin
 *.hex
 obj_*/
+
+# Données de collecte locale
+*.csv
